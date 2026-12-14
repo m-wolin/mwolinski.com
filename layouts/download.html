@@ -1,0 +1,32 @@
+{{- /*
+  Download page (front matter: layout: download, file, back, backText).
+  It exists so that each download is a page view in Cloudflare Web Analytics
+  (the beacon runs only on HTML pages, never on the PDF/xlsx file itself).
+  After the page has loaded it opens the file; the link is the fallback.
+  Front matter should also set build.list: never and sitemap.disable: true.
+*/ -}}
+{{- define "title" }}{{ .Title }} - {{ .Site.Title }}{{ end -}}
+
+{{- define "content" -}}
+    {{- $file := .Params.file | relURL -}}
+    {{- $pl := eq .Lang "pl" -}}
+    <div class="page single special download-page">
+        <h1 class="single-title">{{ .Title }}</h1>
+        <div class="content" id="content">
+            <p>
+                {{- if $pl -}}Pobieranie rozpocznie się za chwilę. Jeśli nie,{{ else }}Your download will start in a moment. If it doesn't,{{ end }}
+                <a href="{{ $file }}" id="download-link">{{ if $pl }}kliknij tutaj{{ else }}click here{{ end }}</a>.
+            </p>
+            {{- with .Params.back -}}
+                <p><a href="{{ . | relLangURL }}">← {{ $.Params.backText | default (cond $pl "Wróć" "Back") }}</a></p>
+            {{- end -}}
+        </div>
+    </div>
+    <script>
+        // Wait for the page (and the deferred analytics beacon) to load first.
+        // replace(): Back from an opened PDF skips this page (no repeat download).
+        window.addEventListener("load", function () {
+            setTimeout(function () { window.location.replace({{ $file }}); }, 800);
+        });
+    </script>
+{{- end -}}

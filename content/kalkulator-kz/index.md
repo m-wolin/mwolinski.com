@@ -59,7 +59,7 @@ Dostajesz k<sub>z</sub> i sztywność sprężyny w węzłach, wprowadzasz to do 
 
 Wyniki sprawdziłem na przykładach z rozwiązaniami zamkniętymi i porównałem z dokładnym algorytmem referencyjnym. Różnice w osiadaniu wynoszą poniżej  1.0 %. Pełny opis metody i przykłady weryfikacyjne są w metodyce:
 
-{{< przycisk url="/pliki/Kalkulator_kz_metodyka.pdf" >}}Metodyka obliczeń (PDF){{< /przycisk >}}
+{{< przycisk url="/pobierz/kz-metodyka/" >}}Metodyka obliczeń (PDF){{< /przycisk >}}
 
 ## Wymagania
 

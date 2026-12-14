@@ -26,7 +26,7 @@ The inputs are ordinary Excel tables: material properties, member properties, an
 
 ## Download
 
-[Download the workbook (.xlsx)](/pliki/modal-analysis-two-member-cantilever.xlsx)
+[Download the workbook (.xlsx)](/en/download/modal-analysis-workbook/)
 
 The workbook is free to use, share and modify. It is provided "as is", without warranty of any kind, so check the results yourself before relying on them.
 
