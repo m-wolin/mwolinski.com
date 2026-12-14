@@ -3,11 +3,9 @@ title: "Polityka prywatności"
 comment: false
 ---
 
-*Projekt do sprawdzenia przed publikacją.*
-
 ## Administrator danych
 
-Administratorem danych osobowych jest [NAZWA FIRMY, ADRES, NIP – do uzupełnienia], kontakt: marcin@mwolinski.com.
+Administratorem danych osobowych jest Marcin Woliński, kontakt: marcin@mwolinski.com.
 
 ## Jakie dane i po co
 
