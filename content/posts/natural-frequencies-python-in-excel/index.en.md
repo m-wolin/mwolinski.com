@@ -1,6 +1,7 @@
 ---
 title: "Natural Frequencies in Excel with Python"
 subtitle: "Modal analysis of a cantilever in a single Python cell"
+summary: "A short video: the natural frequencies of a two-member cantilever with point masses, computed in one Python in Excel cell. The workbook is free to download."
 date: 2026-12-14
 draft: false
 translationKey: "natural-frequencies-python-in-excel"

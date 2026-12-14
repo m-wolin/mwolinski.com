@@ -1,9 +1,11 @@
 ---
 title: "Python In Excel"
 subtitle: "Excel's most powerful feature that almost no one uses"
+summary: "Python in Excel has been available since 2024, yet almost no one uses it. Examples from daily structural work: soil profiles, strip footings and Eurocode 2 reinforcement from FEA stresses."
 date: 2026-08-29
 draft: false
 translationKey: "python-in-excel"
+featuredImagePreview: "soil-profile.png"
 categories: ["Python"]
 tags: ["python", "Excel"]
 ---

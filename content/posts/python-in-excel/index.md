@@ -1,9 +1,11 @@
 ---
 title: "Python in Excel"
 subtitle: "Najmocniejsza funkcja Excela, z której prawie nikt nie korzysta"
+summary: "Python in Excel jest dostępny od 2024 roku, a prawie nikt z niego nie korzysta. Przykłady z codziennej pracy konstruktora: profil gruntu, ława fundamentowa i zbrojenie wg Eurokodu 2 z naprężeń MES."
 date: 2026-08-29
 draft: false
 translationKey: "python-in-excel"
+featuredImagePreview: "soil-profile.png"
 categories: ["Python"]
 tags: ["python", "Excel"]
 ---

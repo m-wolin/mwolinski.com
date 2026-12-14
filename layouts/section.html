@@ -9,29 +9,44 @@
 {{- end -}}
 
 {{- define "content" -}}
-    <div class="page archive">
-        {{- /* Title */ -}}
-        <h2 class="single-title">
+    {{- /* Blog list as cards: cover image, title, subtitle, date, short summary.
+         Entries with redirectTo (posts that exist only in English) link there
+         and may give an absolute cover path in featuredImagePreview. */ -}}
+    <div class="page blog-list">
+        <h1 class="blog-list-title">
             {{- .Params.Title | default (T .Section) | default .Section  -}}
-        </h2>
+        </h1>
+        {{- with .Content }}<div class="blog-list-intro">{{ . }}</div>{{ end -}}
 
-        {{- /* Paginate */ -}}
-        {{- /* Paginate is first call on baseof.html */ -}}
         {{- if .Pages -}}
-            {{- partial "recentlyUpdated.html" . -}}
-            {{- range .Paginator.PageGroups -}}
-                <h3 class="group-title">{{ .Key }}</h3>
-                {{- range .Pages -}}
-                    <div class="archive-item">
-                        <a href="{{ .Params.redirectTo | default .RelPermalink }}" class="archive-item-link">
-                            {{- .Title -}}{{ with .Params.redirectTo }} (EN){{ end }}
-                        </a>
-                        <span class="archive-item-date">
-                            {{- $.Site.Params.section.dateFormat | default "01-02" | .Date.Format -}}
-                        </span>
-                    </div>
+            {{- /* baseof paginates by year groups first; flatten them here */ -}}
+            {{- range .Paginator.PageGroups -}}{{- range .Pages -}}
+                {{- $link := .Params.redirectTo | default .RelPermalink -}}
+                {{- $cover := "" -}}
+                {{- with .Params.featuredImagePreview | default .Params.featuredImage -}}
+                    {{- if hasPrefix . "/" -}}{{- $cover = . -}}{{- end -}}
                 {{- end -}}
-            {{- end -}}
+                {{- with .Resources.GetMatch (.Params.featuredImagePreview | default .Params.featuredImage | default "__none__") -}}
+                    {{- $cover = (.Fill "640x360 Smart webp q80").RelPermalink -}}
+                {{- end -}}
+                <article class="blog-card{{ if not $cover }} no-cover{{ end }}">
+                    {{- with $cover -}}
+                        <a class="blog-card-cover" href="{{ $link }}" tabindex="-1" aria-hidden="true">
+                            <img src="{{ . }}" alt="" loading="lazy" width="640" height="360">
+                        </a>
+                    {{- end -}}
+                    <div class="blog-card-body">
+                        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+                        <h2 class="blog-card-title">
+                            <a href="{{ $link }}">{{ .Title }}</a>
+                            {{- with .Params.redirectTo }} <span class="blog-card-lang">EN</span>{{ end -}}
+                        </h2>
+                        {{- with .Params.subtitle }}<p class="blog-card-sub">{{ . }}</p>{{ end -}}
+                        {{- $summary := .Description | default (.Summary | plainify | htmlUnescape) -}}
+                        {{- with $summary }}<p class="blog-card-summary">{{ . | truncate 220 }}</p>{{ end -}}
+                    </div>
+                </article>
+            {{- end -}}{{- end -}}
             {{- partial "paginator.html" . -}}
         {{- end -}}
     </div>
