@@ -1,5 +1,6 @@
 # Permalinks config (https://gohugo.io/content-management/urls/#permalinks)
-# Permalinks 配置 (https://gohugo.io/content-management/urls/#permalinks)
-
-# posts = ":year/:month/:contentbasename"
-posts = "/posts/:contentbasename/"
+# The posts section is served as /blog/ (and /en/blog/ in English).
+[page]
+  posts = "/blog/:contentbasename/"
+[section]
+  posts = "/blog/"

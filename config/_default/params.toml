@@ -9,8 +9,8 @@ license = ''
 bundle = false
 
 [author]
-  name = "M. Wolinski"
-  email = "mrcwolinski@gmail.com"
+  name = "Marcin Woliński"
+  email = "marcin@mwolinski.com"
   link = ""
   avatar = "/images/avatar.jpg"
   gravatarEmail = ""
@@ -23,7 +23,7 @@ bundle = false
   themeChangeMode = "switch"
   [header.title]
     logo = ""
-    name = "Home"
+    name = "Marcin Woliński"
     pre = ""
     post = ""
     typeit = false

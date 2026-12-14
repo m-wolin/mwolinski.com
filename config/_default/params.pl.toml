@@ -1,0 +1,51 @@
+description = "Marcin Woliński – projektowanie konstrukcji, automatyzacja Robot i RFEM, arkusze obliczeniowe, Kalkulator k_z w Excelu."
+keywords = ["projektowanie konstrukcji", "konstruktor", "Robot API", "RFEM API", "automatyzacja obliczeń", "arkusze Excel", "współczynnik podłoża", "k_z", "płyta fundamentowa"]
+
+[app]
+  title = "M. Woliński"
+  noFavicon = false
+  svgFavicon = ""
+  iconColor = "#5bbad5"
+  tileColor = "#da532c"
+
+[search]
+  enable = true
+  type = "fuse"
+  contentLength = 4000
+  placeholder = ""
+  maxResultLength = 10
+  snippetLength = 40
+  highlightTag = "em"
+  absoluteURL = false
+  [search.fuse]
+    isCaseSensitive = false
+    minMatchCharLength = 2
+    findAllMatches = false
+    location = 0
+    threshold = 0.1
+    distance = 100
+    ignoreLocation = true
+    useExtendedSearch = false
+    ignoreFieldNorm = false
+
+[home]
+  rss = 10
+  [home.profile]
+    enable = false
+  [home.posts]
+    enable = false
+
+[social]
+  Email = "marcin@mwolinski.com"
+  [social.GitHub]
+    url = "https://github.com/m-wolin"
+  [social.Linkedin]
+    url = "https://www.linkedin.com/in/mwolinski/"
+  [social.Youtubechannel]
+    url = "https://www.youtube.com/@Marcin_Wolinski"
+
+[sponsor]
+  enable = false
+
+[footer]
+  custom = '<a href="/kontakt/">Kontakt</a> · <a href="/polityka-prywatnosci/">Polityka prywatności</a>'

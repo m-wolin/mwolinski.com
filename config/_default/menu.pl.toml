@@ -1,0 +1,26 @@
+[[main]]
+  identifier = "uslugi"
+  name = "Usługi"
+  url = "/uslugi/"
+  weight = 1
+[[main]]
+  identifier = "kalkulator-kz"
+  name = ""
+  post = "Kalkulator k<sub>z</sub>"
+  url = "/kalkulator-kz/"
+  weight = 2
+[[main]]
+  identifier = "blog"
+  name = "Blog"
+  url = "/blog/"
+  weight = 3
+[[main]]
+  identifier = "o-mnie"
+  name = "O mnie"
+  url = "/o-mnie/"
+  weight = 4
+[[main]]
+  identifier = "kontakt"
+  name = "Kontakt"
+  url = "/kontakt/"
+  weight = 5

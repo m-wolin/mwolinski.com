@@ -1,8 +1,8 @@
-description = "engineering blog Marcin Wolinski — structural engineering and software."
-keywords = ["structural engineering", "software engineering", "coding", "portfolio"]
+description = "Marcin Woliński – structural design, Robot and RFEM automation, engineering spreadsheets."
+keywords = ["structural engineering", "Robot API", "RFEM API", "automation", "Excel", "Eurocode"]
 
 [app]
-  title = "M. Wolinski"
+  title = "M. Woliński"
   noFavicon = false
   svgFavicon = ""
   iconColor = "#5bbad5"
@@ -31,21 +31,12 @@ keywords = ["structural engineering", "software engineering", "coding", "portfol
 [home]
   rss = 10
   [home.profile]
-    enable = true
-    gravatarEmail = ""
-    avatarURL = "/images/avatar.jpg"
-    avatarLinkURL = ""
-    title = "Marcin Woliński"
-    subtitle = "Structural Engineer"
-    typeit = false
-    social = true
-    disclaimer = ""
+    enable = false
   [home.posts]
-    enable = true
-    paginate = 7
+    enable = false
 
 [social]
-  Email = "poczta@mwolinski.com"
+  Email = "marcin@mwolinski.com"
   [social.GitHub]
     url = "https://github.com/m-wolin"
   [social.Linkedin]
@@ -55,3 +46,6 @@ keywords = ["structural engineering", "software engineering", "coding", "portfol
 
 [sponsor]
   enable = false
+
+[footer]
+  custom = '<a href="mailto:marcin@mwolinski.com">marcin@mwolinski.com</a>'

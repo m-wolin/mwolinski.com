@@ -55,3 +55,282 @@
   text-align-last: center;
   hyphens: none;
 }
+
+// ==============================
+// Landing page (layouts/home.html)
+// ==============================
+// Only theme colour variables are used, so light and dark mode both work.
+
+.page.landing {
+  max-width: 1000px;
+  width: 80%;
+  padding-top: calc(#{$header-height} + 2rem);
+  padding-bottom: 2rem;
+
+  h1, h2, h3 { font-weight: bold; }
+
+  @media only screen and (max-width: 680px) {
+    width: 100% !important;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}
+
+.landing-hero {
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+  padding: 2rem 0 3rem;
+  border-bottom: 1px solid $global-border-color;
+
+  h1 {
+    font-size: 2.2rem;
+    line-height: 1.25;
+    margin: 0 0 1rem;
+  }
+
+  .landing-avatar {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+  }
+
+  @media only screen and (max-width: 680px) {
+    flex-direction: column-reverse;
+    gap: 1.5rem;
+    h1 { font-size: 1.7rem; }
+    .landing-avatar { width: 110px; height: 110px; }
+  }
+}
+
+.landing-kicker {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.85rem;
+  color: $global-font-secondary-color;
+  margin: 0 0 0.5rem;
+}
+
+.landing-lead {
+  font-size: 1.15rem;
+  line-height: 1.7;
+  margin: 0 0 1.5rem;
+}
+
+.landing-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.landing-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.2rem;
+  border-radius: 6px;
+  border: 1px solid $single-link-color;
+  color: $single-link-color !important;
+  font-weight: bold;
+  text-decoration: none;
+
+  svg { width: 1em; height: 1em; fill: currentColor; }
+
+  &.primary {
+    background: $single-link-color;
+    color: $global-background-color !important;
+  }
+
+  &:hover { opacity: 0.85; }
+}
+
+.landing-section {
+  padding: 2.5rem 0;
+  border-bottom: 1px solid $global-border-color;
+
+  &:last-child { border-bottom: none; }
+
+  > h2 {
+    font-size: 1.6rem;
+    margin: 0 0 1rem;
+  }
+}
+
+.landing-section-lead {
+  color: $global-font-secondary-color;
+  margin: 0 0 1.5rem;
+}
+
+.landing-cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+
+  @media only screen and (max-width: 680px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.landing-card {
+  display: block;
+  padding: 1.25rem 1.4rem;
+  border: 1px solid $global-border-color;
+  border-radius: 8px;
+  color: $global-font-color !important;
+  transition: border-color 0.2s, transform 0.2s;
+
+  h3 {
+    font-size: 1.15rem;
+    margin: 0.5rem 0;
+  }
+
+  p {
+    margin: 0;
+    line-height: 1.6;
+    color: $global-font-secondary-color;
+  }
+
+  &:hover {
+    border-color: $single-link-color;
+    transform: translateY(-2px);
+  }
+}
+
+.landing-card-icon svg {
+  width: 1.6rem;
+  height: 1.6rem;
+  fill: $single-link-color;
+}
+
+.landing-product {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 2rem;
+  align-items: center;
+
+  img {
+    width: 100%;
+    border-radius: 8px;
+    border: 1px solid $global-border-color;
+  }
+
+  p { line-height: 1.7; }
+
+  @media only screen and (max-width: 680px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.landing-checks {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1rem;
+
+  li {
+    position: relative;
+    padding-left: 1.4rem;
+    margin: 0.3rem 0;
+
+    &::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: $single-link-color;
+      font-weight: bold;
+    }
+  }
+}
+
+.landing-price {
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+.landing-steps {
+  counter-reset: step;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+
+  li {
+    counter-increment: step;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    line-height: 1.5;
+
+    &::before {
+      content: counter(step);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2rem;
+      height: 2rem;
+      border-radius: 50%;
+      background: $single-link-color;
+      color: $global-background-color;
+      font-weight: bold;
+      margin-bottom: 0.3rem;
+    }
+
+    span { color: $global-font-secondary-color; }
+  }
+
+  @media only screen and (max-width: 680px) {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.landing-posts {
+  list-style: none;
+  padding: 0;
+
+  li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 0.5rem;
+    padding: 0.5rem 0;
+    border-bottom: 1px dashed $global-border-color;
+  }
+
+  a { font-weight: bold; }
+
+  .landing-post-sub { color: $global-font-secondary-color; }
+
+  time {
+    margin-left: auto;
+    color: $global-font-secondary-color;
+    font-size: 0.9rem;
+  }
+}
+
+.landing-contact {
+  text-align: center;
+}
+
+// Price box and buttons used inside Markdown pages (shortcodes "cena", "przycisk")
+.offer-box {
+  border: 2px solid $single-link-color;
+  border-radius: 8px;
+  padding: 1.25rem 1.5rem;
+  margin: 1.5rem 0;
+
+  .offer-price {
+    font-size: 1.6rem;
+    font-weight: bold;
+    margin: 0 0 0.3rem;
+  }
+
+  p { text-align: left !important; }
+}
+
+.single .content .landing-btn {
+  text-decoration: none;
+  margin: 0.5rem 0;
+}

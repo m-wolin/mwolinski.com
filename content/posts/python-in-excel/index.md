@@ -1,78 +1,77 @@
 ---
-title: "Python In Excel"
-subtitle: "Excel's most powerful feature that almost no one uses"
+title: "Python in Excel"
+subtitle: "Najmocniejsza funkcja Excela, z której prawie nikt nie korzysta"
 date: 2026-08-29
 draft: false
+translationKey: "python-in-excel"
 categories: ["Python"]
 tags: ["python", "Excel"]
 ---
 
-In 2024 Microsoft released the Python in Excel feature, yet I have never seen anyone use it - despite it being generally available. So I decided to try it myself, and it's great. Let me show you how it can be used in daily Structural Engineer work.
+W 2024 roku Microsoft udostępnił funkcję Python in Excel, a mimo to nie widziałem jeszcze nikogo, kto by z niej korzystał, choć jest ogólnie dostępna. Postanowiłem więc sprawdzić ją sam i jest świetna. Pokażę, jak można jej używać w codziennej pracy konstruktora.
 
-And let me be clear: I'm not a fan of Excel for structural calculations, but I can't escape from reality.
+Żeby było jasne: nie jestem fanem Excela do obliczeń konstrukcyjnych, ale od rzeczywistości nie ucieknę.
 
-## Visualisation
+## Wizualizacja
 
-The best use case for me is visualization. Using matplotlib, I can visualize much more than standard built-in charts - shapes, dimensions, colors, finite element meshes, legends, and more.
+Dla mnie najlepszym zastosowaniem jest wizualizacja. Dzięki bibliotece matplotlib mogę pokazać znacznie więcej niż standardowe wykresy: kształty, wymiary, kolory, siatki elementów skończonych, legendy i tak dalej.
 
-### Soil Profile Example
+### Profil gruntu
 
-A lot of the spreadsheets in my private library involve geotechnical calculations, and all of them have a soil profile. Previously it was just a table, but with Python in Excel I can dynamically plot the soil profile.
+Wiele arkuszy w mojej prywatnej bibliotece dotyczy obliczeń geotechnicznych i wszystkie mają profil gruntu. Wcześniej była to tylko tabela, a z Python in Excel mogę rysować profil dynamicznie.
 
+{{< figure src="soil-profile.png" caption="Profil gruntu rysowany dynamicznie w Python in Excel." alt="Profil gruntu z kolorami i opisami warstw" >}}
 
-{{< figure src="soil-profile.png" caption="Soil profile plotted dynamically with Python in Excel." alt="Plotted soil profile with layer colors and labels" >}}
+### Ława fundamentowa
 
-### Strip Footing Example
+Inny przykład z praktyki to arkusz do ław fundamentowych, który napisałem jakiś czas temu. Zawsze brakowało mu dobrej grafiki, więc niechętnie używałem go do oficjalnych wydruków. Teraz mogę narysować czytelny, dynamiczny rysunek i dołączyć go bezpośrednio do raportu.
 
-Another real-life example is a spreadsheet for strip footings I wrote a while ago, but it always lacked good visuals, so I hesitated to use it for official printouts. Now I can plot a nice, dynamic figure and include it directly in the final report.
+{{< figure src="foundation-pad.png" caption="Geometria ławy fundamentowej rysowana w Python in Excel." alt="Rzut ławy fundamentowej z wymiarami" >}}
 
+## Obliczenia
 
-{{< figure src="foundation-pad.png" caption="Strip footing geometry plotted with Python in Excel." alt="Plotted strip footing plan with dimensions" >}}
+To już poważna sprawa: do dyspozycji są **pandas**, **numpy** i **scipy**, co otwiera wiele możliwości: rachunek macierzowy, statystykę i inne obliczenia naukowe.
 
-## Computation
+Pełna lista bibliotek dostępnych w Excelu jest na [oficjalnej liście bibliotek](https://support.microsoft.com/en-us/excel/python/open-source-libraries-and-python-in-excel).
 
-This is serious stuff - you can use **pandas**, **numpy**, and **scipy**, which makes a lot of things possible: matrix math, statistics, and other scientific computation.
+### Zbrojenie tarcz w płaskim stanie naprężenia
 
-The full list of libraries Excel is equipped with can be found in the [official library list](https://support.microsoft.com/en-us/excel/python/open-source-libraries-and-python-in-excel).
+Pokażę obliczenie zbrojenia rozciąganego dla płaskiego stanu naprężenia wg Eurokodu 2, załącznik F.
 
-### 2D Reinforcement for In-Plane Conditions
+Załóżmy, że mamy wyniki MES z programu, który nie wymiaruje powłok wg Eurokodu 2, ale potrafi wyeksportować do Excela węzły, elementy i odpowiadające im naprężenia. Z Python in Excel szybko i przejrzyście policzymy stopień zbrojenia dla każdego elementu.
 
-I want to walk through computing tension reinforcement for in-plane stress, per Eurocode 2 Annex F.
+Standardowe wzory z Eurokodu:
 
-Let's assume we have FEA results from software that doesn't support Eurocode 2 shell design, but can export nodes, elements, and corresponding stresses into Excel. Using Python in Excel, we can quickly and cleanly compute the reinforcement ratio for each element.
+#### Siły rozciągające ($f_{tdx}, f_{tdz}$)
 
-The standard Eurocode math:
+Dla składowych naprężeń $\sigma_{xx}, \sigma_{zz}, \sigma_{xz}$:
 
-#### Tensile Forces ($f_{tdx}, f_{tdz}$)
-
-Given stress components $\sigma_{xx}, \sigma_{zz}, \sigma_{xz}$:
-
-* **Case 1: Full Compression** ($\sigma_{xx} < 0$, $\sigma_{zz} \le 0$, and $\sigma_{xx}\sigma_{zz} > \sigma_{xz}^2$)
+* **Przypadek 1: pełne ściskanie** ($\sigma_{xx} < 0$, $\sigma_{zz} \le 0$ i $\sigma_{xx}\sigma_{zz} > \sigma_{xz}^2$)
   $$f_{tdx} = 0, \quad f_{tdz} = 0$$
 
-* **Case 2: Pure Tensile / Low Compression** ($\sigma_{xx} \ge -|\sigma_{xz}|$ and $\sigma_{zz} \ge -|\sigma_{xz}|$)
+* **Przypadek 2: rozciąganie lub małe ściskanie** ($\sigma_{xx} \ge -|\sigma_{xz}|$ and $\sigma_{zz} \ge -|\sigma_{xz}|$)
   $$f_{tdx} = \sigma_{xx} + |\sigma_{xz}|, \quad f_{tdz} = \sigma_{zz} + |\sigma_{xz}|$$
 
-* **Case 3: High Compression in X** ($\sigma_{zz} \ge \sigma_{xx}$ and $\sigma_{xx} \le -|\sigma_{xz}|$)
+* **Przypadek 3: duże ściskanie w kierunku X** ($\sigma_{zz} \ge \sigma_{xx}$ and $\sigma_{xx} \le -|\sigma_{xz}|$)
   $$f_{tdx} = 0, \quad f_{tdz} = \sigma_{zz} + \frac{\sigma_{xz}^2}{\sigma_{xx}}$$
 
-* **Case 4: High Compression in Z** ($\sigma_{xx} > \sigma_{zz}$ and $\sigma_{zz} \le -|\sigma_{xz}|$)
+* **Przypadek 4: duże ściskanie w kierunku Z** ($\sigma_{xx} > \sigma_{zz}$ and $\sigma_{zz} \le -|\sigma_{xz}|$)
   $$f_{tdx} = \sigma_{xx} + \frac{\sigma_{xz}^2}{\sigma_{zz}}, \quad f_{tdz} = 0$$
 
-* **Default / Fallback:**
+* **Pozostałe przypadki:**
   $$f_{tdx} = 0, \quad f_{tdz} = 0$$
 
-#### Reinforcement Ratios & Areas
+#### Stopnie i pola zbrojenia
 
-Using yield strength $f_{yd}$ and thickness $th$:
+Dla obliczeniowej granicy plastyczności $f_{yd}$ i grubości $th$:
 
-* **Reinforcement Ratios:**
+* **Stopnie zbrojenia:**
   $$rc_x = \frac{f_{tdx}}{f_{yd}}, \quad rc_z = \frac{f_{tdz}}{f_{yd}}$$
 
-* **Reinforcement Areas:**
+* **Pola zbrojenia:**
   $$arc_x = rc_x \cdot th, \quad arc_z = rc_z \cdot th$$
 
-This is transformed into the following Python code:
+Przekłada się to na następujący kod w Pythonie:
 
 ```python
 import pandas as pd
@@ -127,34 +126,34 @@ res.columns = ["rc_x", "rc_z", "arc_x", "arc_z"]
 pd.concat([out, res], axis=1)
 ```
 
-The result gets printed into cells, and Python can then be used again for visualisation.
+Wynik trafia do komórek, a Python można potem znowu użyć do wizualizacji.
 
-{{< figure src="reinforcement-results.png" caption="Reinforcement ratio results visualized in Excel via Python." alt="Screenshot of reinforcement ratio plot in Excel" >}}
+{{< figure src="reinforcement-results.png" caption="Stopnie zbrojenia pokazane w Excelu za pomocą Pythona." alt="Zrzut ekranu z wykresem stopnia zbrojenia w Excelu" >}}
 
-These are just a few examples from my private library. In a similar manner, I've used this for visualization in commercial work as well - for example, in a soil subgrade calculator built from FE data exported from calculation software.
+To tylko kilka przykładów z mojej prywatnej biblioteki. W podobny sposób używałem tej funkcji do wizualizacji w pracy komercyjnej, na przykład w kalkulatorze współczynnika podłoża liczonym z danych MES wyeksportowanych z programu obliczeniowego.
 
-## You Don't Need to Know How to Code
+## Nie musisz umieć programować
 
-Just ask AI to build the code for you - remember to explicitly mention "Python in Excel" in your prompt.
+Poproś AI o napisanie kodu. Pamiętaj tylko, żeby w poleceniu wprost napisać „Python in Excel”.
 
-I've tested both **Copilot in Excel** and **Claude in Excel**, and both work great. You can also use AI models outside of Excel, but the built-in ones have full access to your data, which saves time.
+Sprawdziłem **Copilota w Excelu** i **Claude w Excelu** i oba działają świetnie. Można też korzystać z modeli AI poza Excelem, ale te wbudowane mają pełny dostęp do danych w skoroszycie, co oszczędza czas.
 
-## Why This Is Useful
+## Dlaczego to się przydaje
 
-Not everyone knows Python, and people hesitate to use things that look complicated. The Excel interface helps bridge that gap - you can build small things that make a real difference for your team, and make your reports look good.
+Nie każdy zna Pythona, a ludzie niechętnie sięgają po rzeczy, które wyglądają na skomplikowane. Interfejs Excela zmniejsza ten dystans: można zbudować małe rzeczy, które realnie pomagają zespołowi, a raporty wyglądają dobrze.
 
-## How to Start
+## Jak zacząć
 
-Go to "Formulas" on the top ribbon and check if you can see the Python tools. If yes, you're good to go - just prompt an AI. Results go into a cell, preceded by **=PY**, then use **Ctrl+Enter** to commit the code into the cell.
+Na wstążce przejdź do zakładki „Formuły” i sprawdź, czy widzisz narzędzia Pythona. Jeśli tak, wszystko gotowe, wystarczy zapytać AI. Kod wpisuje się do komórki po **=PY**, a zatwierdza skrótem **Ctrl+Enter**.
 
-## Limitations
+## Ograniczenia
 
-The solution isn't perfect. Limitations I've found so far:
+Rozwiązanie nie jest idealne. Ograniczenia, na które trafiłem:
 
-- Excel has a limit of 8,192 characters per formula, and the code is treated as a formula - so keep code light, avoid unnecessary comments, and use one-liners where possible.
-- There are some computation limits; I wouldn't recommend it for very heavy data, but test the limit yourself.
-- Excel sometimes doesn't cooperate and displays `#CONNECT!` - hitting **Reset Runtime** usually helps.
-- Error messages are fairly vague, but AI usually handles working through them.
-- You're restricted to the preinstalled libraries - it's a closed box, with no option to install additional packages or to import/export files outside of the Excel file itself.
+- Excel ma limit 8 192 znaków na formułę, a kod jest traktowany jak formuła. Kod powinien być krótki, bez zbędnych komentarzy, najlepiej z jednolinijkowcami tam, gdzie się da.
+- Są limity obliczeniowe. Nie polecam tego do bardzo dużych danych, ale sprawdź granicę sam.
+- Excel czasem odmawia współpracy i pokazuje `#CONNECT!`. Zwykle pomaga **Reset Runtime**.
+- Komunikaty o błędach są dość ogólne, ale AI zazwyczaj sobie z nimi radzi.
+- Jesteś ograniczony do preinstalowanych bibliotek. To zamknięte środowisko: nie można doinstalować pakietów ani importować i eksportować plików poza samym skoroszytem.
 
-See the [official documentation](https://support.microsoft.com/en-us/excel/python/introduction-to-python-in-excel) for this feature.
+Więcej w [oficjalnej dokumentacji](https://support.microsoft.com/en-us/excel/python/introduction-to-python-in-excel) tej funkcji.

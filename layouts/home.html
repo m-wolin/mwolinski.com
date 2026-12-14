@@ -1,0 +1,114 @@
+{{- /*
+  Landing page (Polish root and /en/). Overrides the DoIt home page.
+  All texts come from the front matter of content/_index.md (and _index.en.md),
+  so the page is edited there, not here.
+*/ -}}
+{{- define "title" }}{{ .Site.Title }}{{ end -}}
+
+{{- define "content" -}}
+{{- $p := .Params -}}
+<div class="page home landing">
+
+    {{- /* Hero */ -}}
+    {{- with $p.hero -}}
+    <section class="landing-hero">
+        <div class="landing-hero-text">
+            {{- with .kicker }}<p class="landing-kicker">{{ . }}</p>{{ end }}
+            <h1>{{ .title | safeHTML }}</h1>
+            <p class="landing-lead">{{ .lead | safeHTML }}</p>
+            <div class="landing-buttons">
+                {{- range .buttons -}}
+                {{- $url := .url -}}{{- if not (hasPrefix $url "mailto:") }}{{ $url = $url | relLangURL }}{{ end -}}
+                <a class="landing-btn{{ if .primary }} primary{{ end }}" href="{{ $url }}">{{ .label }}</a>
+                {{- end -}}
+            </div>
+        </div>
+        {{- with .image -}}
+        <img class="landing-avatar" src="{{ . | relURL }}" alt="{{ $.Site.Params.author.name }}" width="160" height="160">
+        {{- end -}}
+    </section>
+    {{- end -}}
+
+    {{- /* Services */ -}}
+    {{- with $p.services -}}
+    <section class="landing-section">
+        <h2>{{ .title }}</h2>
+        {{- with .lead }}<p class="landing-section-lead">{{ . | safeHTML }}</p>{{ end }}
+        <div class="landing-cards">
+            {{- range .items -}}
+            <a class="landing-card" href="{{ .url | relLangURL }}">
+                <span class="landing-card-icon">{{ partial "plugin/fontawesome.html" (dict "Style" "solid" "Icon" .icon) }}</span>
+                <h3>{{ .title }}</h3>
+                <p>{{ .text | safeHTML }}</p>
+            </a>
+            {{- end -}}
+        </div>
+    </section>
+    {{- end -}}
+
+    {{- /* Product */ -}}
+    {{- with $p.product -}}
+    <section class="landing-section">
+        <h2>{{ .title | safeHTML }}</h2>
+        <div class="landing-product">
+            <a href="{{ .url | relLangURL }}"><img src="{{ .image | relURL }}" alt="{{ .alt }}" loading="lazy"></a>
+            <div class="landing-product-text">
+                <p>{{ .text | safeHTML }}</p>
+                <ul class="landing-checks">
+                    {{- range .points }}<li>{{ . | safeHTML }}</li>{{ end -}}
+                </ul>
+                <p class="landing-price">{{ .price | safeHTML }}</p>
+                <a class="landing-btn primary" href="{{ .url | relLangURL }}">{{ .button }}</a>
+            </div>
+        </div>
+    </section>
+    {{- end -}}
+
+    {{- /* How we work */ -}}
+    {{- with $p.process -}}
+    <section class="landing-section">
+        <h2>{{ .title }}</h2>
+        <ol class="landing-steps">
+            {{- range .steps -}}
+            <li><strong>{{ .title }}</strong><span>{{ .text | safeHTML }}</span></li>
+            {{- end -}}
+        </ol>
+    </section>
+    {{- end -}}
+
+    {{- /* Latest posts of this language */ -}}
+    {{- with $p.posts -}}
+    {{- $posts := where $.Site.RegularPages "Section" "posts" -}}
+    {{- if $posts -}}
+    <section class="landing-section">
+        <h2>{{ .title }}</h2>
+        <ul class="landing-posts">
+            {{- range first (.count | default 3) $posts.ByDate.Reverse -}}
+            <li>
+                <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+                {{- with .Params.subtitle }}<span class="landing-post-sub"> – {{ . }}</span>{{ end }}
+                <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+            </li>
+            {{- end -}}
+        </ul>
+        <p><a href="{{ "blog/" | relLangURL }}">{{ .more }} →</a></p>
+    </section>
+    {{- end -}}
+    {{- end -}}
+
+    {{- /* Contact */ -}}
+    {{- with $p.contact -}}
+    <section class="landing-section landing-contact">
+        <h2>{{ .title }}</h2>
+        <p>{{ .text | safeHTML }}</p>
+        <a class="landing-btn primary" href="mailto:{{ .email }}{{ with .subject }}?subject={{ . }}{{ end }}">
+            {{ partial "plugin/fontawesome.html" (dict "Style" "solid" "Icon" "envelope") }} {{ .email }}</a>
+    </section>
+    {{- end -}}
+
+    {{- /* Free Markdown body, if any */ -}}
+    {{- with .Content -}}
+    <section class="landing-section single"><div class="content" id="content">{{ . }}</div></section>
+    {{- end -}}
+</div>
+{{- end -}}

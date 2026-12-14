@@ -7,7 +7,7 @@
         {{- /* Title */ -}}
         {{- if not .Params.hideTitle -}}
         <h1 class="single-title">
-            {{- .Title -}}
+            {{- with .Params.htmlTitle }}{{ . | safeHTML }}{{ else }}{{ .Title }}{{ end -}}
         </h1>
         {{- end -}}
 

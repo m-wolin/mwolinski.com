@@ -1,0 +1,5 @@
+{{- /* Price box: {{< cena kwota="..." >}} markdown details {{< /cena >}} */ -}}
+<div class="offer-box">
+    <p class="offer-price">{{ .Get "kwota" | safeHTML }}</p>
+    {{ .Inner | .Page.RenderString (dict "display" "block") }}
+</div>

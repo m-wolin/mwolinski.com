@@ -1,6 +1,8 @@
 baseURL = "https://mwolinski.com/"
-defaultContentLanguage = "en"
-title = "Marcin Woliński | Blog"
+# Polish is the main language at the site root, English lives under /en/
+defaultContentLanguage = "pl"
+defaultContentLanguageInSubdir = false
+title = "Marcin Woliński"
 
 enableRobotsTXT = true
 enableGitInfo = true

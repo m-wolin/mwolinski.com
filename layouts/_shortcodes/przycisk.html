@@ -1,0 +1,4 @@
+{{- /* Button link: {{< przycisk url="..." primary="true" >}}Label{{< /przycisk >}} */ -}}
+{{- $url := .Get "url" -}}
+{{- if not (or (hasPrefix $url "mailto:") (hasPrefix $url "http") (hasPrefix $url "#")) -}}{{- $url = $url | relLangURL -}}{{- end -}}
+<a class="landing-btn{{ if eq (.Get "primary") "true" }} primary{{ end }}" href="{{ $url }}">{{ .Inner | safeHTML }}</a>
