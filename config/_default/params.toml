@@ -107,7 +107,8 @@ bundle = false
       name = "M. Wolinski"
       logoUrl = "/images/avatar.jpg"
   [page.related]
-    enable = true
+    # off: the theme's related-posts block renders poorly with this site's styling
+    enable = false
     count = 5
 
 [sponsor]

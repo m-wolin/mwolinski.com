@@ -3,6 +3,8 @@
   Only change from the theme original: the post-meta block (author, date,
   word count, etc.) is moved from between the subtitle and the content to
   right after the content, so the article body isn't interrupted by it.
+  The author / category / series line is also dropped: taxonomy pages are
+  disabled, so those links rendered empty.
 */ -}}
 {{- define "title" }}{{ .Title }} - {{ .Site.Title }}{{ end -}}
 
@@ -132,46 +134,6 @@
 
         {{- /* Meta */ -}}
         <div class="post-meta">
-            <div class="post-meta-line">
-                <span class="post-author">
-                    {{- partial "meta/author.html" . }}
-                </span>
-                {{- with .Params.categories | or .Params.series -}}
-                    &nbsp;<span class="post-category">
-                        {{- T "includedIn" | safeHTML -}}
-                    </span>
-                {{- end -}}
-
-                {{- $categories := slice -}}
-                {{- range .Params.categories -}}
-                    {{- $category := partialCached "function/path.html" . . | printf "/categories/%v" | $.Site.GetPage -}}
-                    {{- $icon := partial "plugin/fontawesome.html" (dict "Style" "regular" "Icon" "folder") -}}
-                    {{- $categories = $categories | append (printf `<a href="%v">%v%v</a>` $category.RelPermalink $icon $category.Title) -}}
-                {{- end -}}
-                {{- with delimit $categories "&nbsp;" -}}
-                    &nbsp;<span class="post-category">
-                        {{- dict "Categories" . "Count" (len $categories) | T "includedInCategories" | safeHTML -}}
-                    </span>
-                {{- end -}}
-
-                {{- with (and (.Params.categories) (.Params.series)) -}}
-                    &nbsp;<span class="post-category">
-                        {{- T "includedInAnd" | safeHTML -}}
-                    </span>
-                {{- end -}}
-
-                {{- $series := slice -}}
-                {{- range .Params.series -}}
-                    {{- $singleSeries := partialCached "function/path.html" . . | printf "/series/%v" | $.Site.GetPage -}}
-                    {{- $icon := partial "plugin/fontawesome.html" (dict "Style" "regular" "Icon" "list-alt") -}}
-                    {{- $series = $series | append (printf `<a href="%v">%v%v</a>` $singleSeries.RelPermalink $icon $singleSeries.Title) -}}
-                {{- end -}}
-                {{- with delimit $series "&nbsp;" -}}
-                    &nbsp;<span class="post-series">
-                        {{- dict "Series" . | T "includedInSeries" | safeHTML -}}
-                    </span>
-                {{- end -}}
-            </div>
             <div class="post-meta-line">
                 {{- with .Site.Params.dateformat | default "2006-01-02" | .PublishDate.Format -}}
                     {{ partial "plugin/fontawesome.html" (dict "Style" "regular" "Icon" "calendar-alt") }}&nbsp;<time datetime="{{ . }}">{{ . }}</time>&nbsp;
