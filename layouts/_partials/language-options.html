@@ -1,0 +1,13 @@
+{{- /* One <option> per site language: the page's translation if it has one,
+     otherwise the home page of that language. */ -}}
+{{- $page := . -}}
+{{- range hugo.Sites -}}
+    {{- $lang := .Language.Lang -}}
+    {{- $link := .Home.RelPermalink -}}
+    {{- range $page.AllTranslations -}}
+        {{- if and (eq .Lang $lang) .RelPermalink -}}{{- $link = .RelPermalink -}}{{- end -}}
+    {{- end -}}
+    <option value="{{ $link }}"{{ if eq $lang $page.Lang }} selected{{ end }}>
+        {{- .Language.Label -}}
+    </option>
+{{- end -}}
