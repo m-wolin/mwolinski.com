@@ -36,6 +36,8 @@ Jeden przycisk "Oblicz". Kalkulator sprawdza dane, liczy osiadanie w każdym wę
 
 {{< image src="kz-mapa.png" caption="Arkusz Mapa: rozkład k<sub>z</sub> na płycie (do wyboru także q, s i z<sub>max</sub>), z eksportem do DXF." alt="Mapa współczynnika podłoża k_z na płycie" >}}
 
+{{< image src="dxf-export.png" caption="Eksport do DXF: strefy k<sub>z</sub>, wartości w węzłach i legenda, gotowe do pomiarów i do wstawienia w raporcie." alt="Mapa k_z wyeksportowana do pliku DXF, otwarta w programie CAD" >}}
+
 {{< image src="kz-profil.png" caption="Arkusz Profil: naprężenia w gruncie i osiadanie pod wybranym węzłem." alt="Profil naprężeń pod węzłem płyty" >}}
 
 ### 4. Wynik do modelu
@@ -57,7 +59,7 @@ Dostajesz k<sub>z</sub> i sztywność sprężyny w węzłach, wprowadzasz to do 
 
 ## Weryfikacja
 
-Wyniki sprawdziłem na przykładach z rozwiązaniami zamkniętymi i porównałem z dokładnym algorytmem referencyjnym. Różnice w osiadaniu wynoszą poniżej  1.0 %. Pełną metodykę z opisem metody i siedmioma przykładami weryfikacyjnymi udostępniam razem z kalkulatorem. Spis treśći i pierwsze strony możesz przejrzeć tutaj:
+Wyniki sprawdziłem na przykładach z rozwiązaniami zamkniętymi i porównałem z dokładnym algorytmem referencyjnym. Różnice w osiadaniu wynoszą poniżej 1.0 %. Pełną metodykę z opisem metody i siedmioma przykładami weryfikacyjnymi udostępniam razem z kalkulatorem. Spis treści i pierwsze strony możesz przejrzeć tutaj:
 
 {{< przycisk url="/pobierz/kz-metodyka/" >}}Metodyka obliczeń – fragment (PDF){{< /przycisk >}}
 
@@ -74,7 +76,7 @@ Wyniki sprawdziłem na przykładach z rozwiązaniami zamkniętymi i porównałem
 - Cena końcowa: wystawiam fakturę bez VAT.
 - Licencja jednostanowiskowa.
 - Aktualizacje: bezpłatne.
-- Sprzedaż na fakturę dla firm i osób prowadzących działalność.
+- Integracja z programem Autodesk Robot: + 100 zł
 {{< /cena >}}
 
 ## Jak kupić
@@ -87,19 +89,15 @@ Wyniki sprawdziłem na przykładach z rozwiązaniami zamkniętymi i porównałem
 
 ## Opcje dodatkowe
 
-Jeżeli interesuje cię adaptacja arukusza pod Twój program na przykład poprzez automatyzację importu i eksportu danych - napisz. 
-
+Jeżeli interesuje cię adaptacja arkusza pod Twój program na przykład poprzez automatyzację importu i eksportu danych - napisz. 
 
 ## Pytania
 
 ### Czy kalkulator działa z moim programem MES?
 
-Jeśli program eksportuje tabelę węzłów ze współrzędnymi i naprężeniami kontaktowymi, to tak. Możesz napisać jakiego programu używasz, do niektórych mam gotowe przykłady eksportu, możesz też przesłać eksport ze swojego programu, sprawdzę czy działa przed zakupem.
+Tak, jeśli program eksportuje tabelę węzłów ze współrzędnymi i naprężeniami kontaktowymi, to tak. Możesz napisać jakiego programu używasz, do niektórych mam gotowe przykłady eksportu, możesz też przesłać eksport ze swojego programu, sprawdzę czy działa przed zakupem.
 
 ### Czy kalkulator sprawdza parametry gruntu?
 
 Nie. Parametry warstw przyjmujesz z dokumentacji geotechnicznej i odpowiadasz za nie jako projektant. Wszystko zależy od przyjętych parametrów gruntu, dokładność metody ma marginalne znaczenie jeżeli dane wejściowe są złe.
 
-### Czy wynik zastępuje obliczenia projektanta?
-
-Nie. To narzędzie wspomagające. Odpowiedzialność za przyjęty model podłoża, dobór kombinacji, aplikację do programu pozostaje po stronie projektanta. Szczegóły są w umowie licencyjnej dołączonej do arkusza.
