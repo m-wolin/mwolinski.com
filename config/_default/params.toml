@@ -3,7 +3,7 @@ defaultTheme = "auto"
 gitRepo = ""
 fingerprint = ""
 dateFormat = "2006-01-02"
-images = ["/images/avatar.jpg"]
+images = ["/images/podglad.png"]
 enablePWA = false
 license = ''
 bundle = false
@@ -22,7 +22,7 @@ bundle = false
 [header]
   themeChangeMode = "switch"
   [header.title]
-    logo = ""
+    logo = "/images/logo-znak-maly.svg"
     name = "Marcin Woliński"
     pre = ""
     post = ""
@@ -105,7 +105,7 @@ bundle = false
     images = []
     [page.seo.publisher]
       name = "M. Wolinski"
-      logoUrl = "/images/avatar.jpg"
+      logoUrl = "/images/logo-512.png"
   [page.related]
     # off: the theme's related-posts block renders poorly with this site's styling
     enable = false

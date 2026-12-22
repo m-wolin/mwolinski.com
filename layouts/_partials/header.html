@@ -8,7 +8,7 @@
                 {{- with .Site.Params.header.title -}}
                 {{- $alt := .name | default $.Site.Title -}}
                 {{- with .logo -}}
-                {{- dict "Src" . "Class" "tw:inline tw:align-text-bottom tw:mr-1" "Height" "32" "Width" "32" "Alt" $alt | partial "plugin/image.html" -}} {{- end -}}
+                <img class="header-logo" src="{{ . | relURL }}" alt="" width="42" height="26"> {{- end -}}
                 {{- with .pre -}}
                 <span class="tw:mr-1">{{ . | safeHTML }}</span>
                 {{- end -}}
@@ -108,7 +108,7 @@
                     {{- with .Site.Params.header.title -}}
                     {{- $alt := .name | default $.Site.Title -}}
                     {{- with .logo -}}
-                    {{- dict "Src" . "Class" "tw:inline tw:align-text-bottom tw:mr-1" "Height" "32" "Width" "32" "Alt" $alt | partial "plugin/image.html" -}}
+                    <img class="header-logo" src="{{ . | relURL }}" alt="" width="42" height="26">
                     {{- end -}}
                     {{- with .pre -}}
                     <span class="tw:mr-1">{{ . | safeHTML }}</span>

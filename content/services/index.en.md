@@ -2,6 +2,7 @@
 title: "Services"
 description: "Structural design, Autodesk Robot and Dlubal RFEM automation, calculation spreadsheets and tools for design offices."
 translationKey: "services"
+logo: "/images/logo-znak.svg"
 comment: false
 ---
 

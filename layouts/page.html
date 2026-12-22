@@ -4,6 +4,11 @@
     {{- .Page.Scratch.Set "enableTablesort" true -}}
     {{- $params := .Scratch.Get "params" -}}
     <div class="page single special tw:print:w-full! tw:print:max-w-none! tw:print:m-0! tw:print:p-0!">
+        {{- /* Logo beside the title: front matter "logo" */ -}}
+        {{- with .Params.logo -}}
+        <img class="page-logo" src="{{ . | relURL }}" alt="Logo – {{ $.Site.Params.author.name }}" width="220" height="134">
+        {{- end -}}
+
         {{- /* Title */ -}}
         {{- if not .Params.hideTitle -}}
         <h1 class="single-title">

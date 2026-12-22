@@ -2,23 +2,24 @@
 title: "Usługi"
 description: "Projektowanie konstrukcji, automatyzacja programów Robot i RFEM, arkusze obliczeniowe i narzędzia dla biur projektowych."
 translationKey: "services"
+logo: "/images/logo-znak.svg"
 comment: false
 toc:
   enable: false
 ---
 
-Łączę dwie rzeczy: projektowanie konstrukcji i programowanie. Dzięki temu rozumiem, co liczysz i dlaczego, a narzędzie, które dostajesz, jest napisane przez kogoś, kto sam by z niego korzystał.
+Łączę dwie rzeczy: projektowanie konstrukcji i programowanie. Dzięki temu moje projekty i narzędzia są tworzone na podstawie realnego doświadczenia.
 
 ## Projektowanie konstrukcji
 
 Projekty konstrukcyjne:
 
-- domy i dachy drewniane,
-- płyty fundamentowe, w tym z fibrobetonu,
+- budynki,
+- fundamenty, takie jak pale, płyty fundamentowe, w tym z fibrobetonu,
 - konstrukcje betonowe, takie jak zbiorniki, ściany oporowe, stropy,
-- konstrukcje stalowe.
+- konstrukcje stalowe, takie jak hale, wiaty.
 
-Dostajesz czytelny raport obliczeniowy i rysunki konstrukcyjne. 
+Dostajesz czytelny projekt z raportem obliczeniowym i rysunkami konstrukcyjnymi. 
 
 
 ## Automatyzacja programów
@@ -31,7 +32,7 @@ Jeżeli spędzasz dużo czasu na przeklikiwaniu modeli, obciążeń albo tabel w
 - wymiana danych między programami, np. model obliczeniowy → połączenia → rysunek,
 - automatyczne zestawienia i raporty w PDF.
 
-Pracuję w VBA, Pythonie i C#. Narzędzie dostajesz wraz instrukcją, możesz liczyć na pomoc we wdrożeniu.
+Pracuję w VBA, Pythonie i C#. Narzędzie dostajesz wraz z instrukcją, możesz liczyć na pomoc we wdrożeniu.
 
 Przykład gotowego produktu: [Kalkulator k<sub>z</sub>](/kalkulator-kz/).
 

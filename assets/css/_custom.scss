@@ -56,6 +56,31 @@
   hyphens: none;
 }
 
+// Logo symbol next to the name in the header
+.header-title .header-logo {
+  display: inline-block;
+  width: 42px;
+  height: 26px;
+  margin-right: 0.55rem;
+  vertical-align: middle;
+}
+
+// Logo beside the title of a standalone page (front matter "logo")
+.special .page-logo {
+  float: right;
+  width: 220px;
+  height: auto;
+  margin: 1rem 0 1rem 2rem;
+
+  @media only screen and (max-width: 680px) {
+    width: 120px;
+    margin: 0.5rem 0 0.5rem 1rem;
+  }
+}
+
+// The narrower intro next to the logo: no justification, it leaves wide gaps
+.single.special .page-logo ~ .content > p:first-child { text-align: left; }
+
 // ==============================
 // Landing page (layouts/home.html)
 // ==============================
@@ -89,11 +114,9 @@
     margin: 0 0 1rem;
   }
 
-  .landing-avatar {
-    width: 160px;
-    height: 160px;
-    border-radius: 50%;
-    object-fit: cover;
+  .landing-mark {
+    width: 300px;
+    height: auto;
     flex-shrink: 0;
   }
 
@@ -101,7 +124,7 @@
     flex-direction: column-reverse;
     gap: 1.5rem;
     h1 { font-size: 1.7rem; }
-    .landing-avatar { width: 110px; height: 110px; }
+    .landing-mark { display: none; } // the header already shows the symbol
   }
 }
 
