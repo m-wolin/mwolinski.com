@@ -1,6 +1,6 @@
 ---
 title: "Usługi"
-description: "Projektowanie konstrukcji, automatyzacja programów Robot i RFEM, arkusze obliczeniowe i narzędzia dla biur projektowych."
+description: "Projektowanie konstrukcji, automatyzacja programów, arkusze obliczeniowe i narzędzia dla biur projektowych."
 translationKey: "services"
 logo: "/images/logo-znak.svg"
 comment: false
@@ -8,7 +8,7 @@ toc:
   enable: false
 ---
 
-Łączę dwie rzeczy: projektowanie konstrukcji i programowanie. Dzięki temu moje projekty i narzędzia są tworzone na podstawie realnego doświadczenia.
+Łączę dwie rzeczy: projektowanie konstrukcji i programowanie. Dzięki temu mogę oferować zarówno usługi projektowe, jak i programistyczne związane z rozwojem istniejących lub tworzeniem nowych programów.
 
 ## Projektowanie konstrukcji
 
